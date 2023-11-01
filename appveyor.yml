@@ -25,6 +25,7 @@ environment:
 branches:
   only:
   - main
+  - refactor/msvc-19.37-variant-auto
   - /^\d+\.\d+.*/
 
 for:

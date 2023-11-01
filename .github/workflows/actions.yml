@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - 'main'
+      - refactor/msvc-19.37-variant-auto
   pull_request:
     branches:
       - 'main'
