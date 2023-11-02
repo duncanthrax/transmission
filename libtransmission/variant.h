@@ -47,38 +47,42 @@ public:
 
     class Map
     {
+    private:
+        using Vector = std::vector<std::pair<tr_quark, tr_variant>>;
+        Vector vec_;
+
     public:
         Map(size_t const n_reserve = 0U)
         {
             vec_.reserve(n_reserve);
         }
 
-        [[nodiscard]] TR_CONSTEXPR20 auto begin() noexcept
+        [[nodiscard]] TR_CONSTEXPR20 auto begin() noexcept -> decltype(std::begin(vec_))
         {
             return std::begin(vec_);
         }
 
-        [[nodiscard]] TR_CONSTEXPR20 auto begin() const noexcept
+        [[nodiscard]] TR_CONSTEXPR20 auto begin() const noexcept -> decltype(std::cbegin(vec_))
         {
             return std::cbegin(vec_);
         }
 
-        [[nodiscard]] TR_CONSTEXPR20 auto cbegin() const noexcept
+        [[nodiscard]] TR_CONSTEXPR20 auto cbegin() const noexcept -> decltype(std::cbegin(vec_))
         {
             return std::cbegin(vec_);
         }
 
-        [[nodiscard]] TR_CONSTEXPR20 auto end() noexcept
+        [[nodiscard]] TR_CONSTEXPR20 auto end() noexcept -> decltype(std::end(vec_))
         {
             return std::end(vec_);
         }
 
-        [[nodiscard]] TR_CONSTEXPR20 auto end() const noexcept
+        [[nodiscard]] TR_CONSTEXPR20 auto end() const noexcept -> decltype(std::cend(vec_))
         {
             return std::cend(vec_);
         }
 
-        [[nodiscard]] TR_CONSTEXPR20 auto cend() const noexcept
+        [[nodiscard]] TR_CONSTEXPR20 auto cend() const noexcept -> decltype(std::cend(vec_))
         {
             return std::cend(vec_);
         }
@@ -167,10 +171,6 @@ public:
 
             return {};
         }
-
-    private:
-        using Vector = std::vector<std::pair<tr_quark, tr_variant>>;
-        Vector vec_;
     };
 
     constexpr tr_variant() noexcept = default;
